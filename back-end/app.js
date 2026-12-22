@@ -19,19 +19,17 @@ app.use(
 //Clerk middelware auth
 app.use(clerk.clerkMiddleware());
 //Static folder
-app.use(express.static(path.join(__dirname, "..", "front-end", "dist")));
-
-app.all("/{*any}", (req, res, next) => {
-  res.sendFile(
-    path.join(path.join(__dirname, "..", "front-end", "dist"), "index.html"),
-    (err) => next(err),
-  );
-});
+app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.get("/health", (req, res) => {
   res.status(200).json({
     status: "success",
   });
+});
+app.all("/{*any}", (req, res, next) => {
+  res.sendFile(path.join(__dirname, "..", "public", "index.html"), (err) =>
+    next(err),
+  );
 });
 
 module.exports = app;

@@ -1,6 +1,10 @@
+const path = require("path");
 const dotenv = require("dotenv");
-dotenv.config({ path: "./config.env" });
-const express = require("express");
+
+dotenv.config({
+  path: path.join(__dirname, "config.env"),
+});
+
 const mongoose = require("mongoose");
 const app = require("./app");
 
