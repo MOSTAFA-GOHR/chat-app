@@ -12,18 +12,18 @@ app.use(express.json());
 // corse middelware
 app.use(
   cors({
-    origin: "http://localhost:5173/",
+    origin: "http://localhost:5173",
     credentials: true, //allows user send cookies and header auth
   }),
 );
 //Clerk middelware auth
 app.use(clerk.clerkMiddleware());
 //Static folder
-app.use(express.static(path.join(__dirname, "..", "Front-end", "dist")));
+app.use(express.static(path.join(__dirname, "..", "front-end", "dist")));
 
 app.all("/{*any}", (req, res, next) => {
   res.sendFile(
-    path.join(path.join(__dirname, "..", "Front-end", "dist"), "index.html"),
+    path.join(path.join(__dirname, "..", "front-end", "dist"), "index.html"),
     (err) => next(err),
   );
 });
