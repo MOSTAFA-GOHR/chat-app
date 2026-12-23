@@ -3,16 +3,21 @@ const path = require("path");
 const express = require("express");
 const clerk = require("@clerk/express");
 const cors = require("cors");
+const morgan = require("morgan");
+const clerkWebhooks = require("./webhooks/clerk.webhook");
 
 const app = express();
 
 //Middleware
+//using webHook from clerk and make the information in raw formate by express.raw==application/json
+app.use("/api/webhooks/clerk", clerkWebhooks);
 //parse the body
 app.use(express.json());
+app.use(morgan());
 // corse middelware
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173", process.env.VITE_API_URL],
     credentials: true, //allows user send cookies and header auth
   }),
 );
