@@ -4,7 +4,10 @@ const express = require("express");
 const clerk = require("@clerk/express");
 const cors = require("cors");
 const morgan = require("morgan");
+
 const clerkWebhooks = require("./webhooks/clerk.webhook");
+const usersRouter = require("./routes/usersRoutes");
+const messagesRouter = require("./routes/messagesRoutes");
 
 const app = express();
 
@@ -26,11 +29,8 @@ app.use(clerk.clerkMiddleware());
 //Static folder
 app.use(express.static(path.join(__dirname, "..", "public")));
 
-app.get("/health", (req, res) => {
-  res.status(200).json({
-    status: "success",
-  });
-});
+app.use("/api/v1/users", usersRouter);
+app.use("/api/v1/messages", messagesRouter);
 app.all("/{*any}", (req, res, next) => {
   res.sendFile(path.join(__dirname, "..", "public", "index.html"), (err) =>
     next(err),
