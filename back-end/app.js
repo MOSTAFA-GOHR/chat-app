@@ -31,6 +31,7 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.use("/api/v1/users", usersRouter);
 app.use("/api/v1/messages", messagesRouter);
+
 app.all("/{*any}", (req, res, next) => {
   res.sendFile(path.join(__dirname, "..", "public", "index.html"), (err) =>
     next(err),

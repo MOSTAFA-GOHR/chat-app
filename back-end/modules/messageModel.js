@@ -21,9 +21,11 @@ const messageSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-    createAt: Date.now,
+    createdAt: Date,
   },
-  { timestamps: ture },
+  {
+    timestamps: true,
+  },
 );
 
 const Message = mongoose.model("Message", messageSchema);

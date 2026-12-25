@@ -5,12 +5,11 @@ const messageController = require("../controllers/messageController");
 
 const router = express.Router();
 
-router.post(
-  "/",
-  authController.protect,
-  uploadFiles,
-  resizing,
-  messageController.createMessage,
-);
+router.use(authController.protect);
+
+router.post("/:id", uploadFiles, resizing, messageController.createMessage);
+router.get("/conversations", messageController.getConversations);
+
+router.get("/:id", messageController.getMessages);
 
 module.exports = router;
