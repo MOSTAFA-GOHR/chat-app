@@ -2,6 +2,8 @@ const Message = require("../modules/messageModel");
 const User = require("../modules/userModel");
 const mongoose = require("mongoose");
 const { uploadChatMedia, hasImagekitConfig } = require("../utils/imagekit");
+const { getReceiverSocketId, io } = require("./utils/socket.io");
+
 exports.createMessage = async (req, res, next) => {
   try {
     const text = req.body.text;
@@ -24,48 +26,60 @@ exports.createMessage = async (req, res, next) => {
     }
 
     //check if the message has data or not
-    const hasText = text.trim().length > 0;
-    const hasMedia = req.files.images.length > 0 || req.files.videos.length > 0;
+    const hasText = text?.trim().length > 0;
+    const hasMedia =
+      req.files?.images?.length > 0 || req.files?.videos?.length > 0;
 
-    if (!hasText || !hasMedia) {
+    if (!hasText && !hasMedia) {
       return res.status(400).json({
         status: "fail",
         message: "You do not enter any thing",
       });
     }
-    let videoUrl;
-    let imagesUrl;
 
-    if (req.files) {
+    let imageUrls = [];
+    let videosUrls = [];
+    const images = req.files?.images || [];
+    const videos = req.files?.videos || [];
+    if (hasMedia) {
       if (!hasImagekitConfig()) {
         return res.status(500).json({
           status: "fail",
           message: "Media upload is not configured",
         });
       }
-      const resultUrl = await uploadChatMedia(req.files);
 
-      if (req.files.images) {
-        imagesUrl = resultUrl;
-      }
-      if (req.files.videos) {
-        videoUrl = resultUrl;
-      }
+      const uploadedImages = await Promise.all(
+        images.map((image) => uploadChatMedia(image)),
+      );
+      imageUrls = uploadedImages.map((file) => file.url);
+
+      const uploadedVideos = await Promise.all(
+        videos.map((file) => uploadChatMedia(file)),
+      );
+      videosUrls = uploadedVideos.map((file) => file.url);
     }
 
     const message = await Message.create({
       senderId: loggedUser,
       receiverId: receiver,
       text,
-      image: imagesUrl,
-      video: videoUrl,
+      image: imageUrls,
+      video: videosUrls,
+    });
+
+    const receiverSocketId = getReceiverSocketId(receiver);
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit("newMessage", message);
+    }
+
+    res.status(201).json({
+      status: "success",
+      data: { message },
     });
   } catch (err) {
-    console.log("get converstaion ==>", err);
-    res.status(500).json({
-      status: "fail",
-      message: "Somethig is wrong!",
-    });
+    console.log("get create messages ==>", err);
+    next(err);
   }
 };
 

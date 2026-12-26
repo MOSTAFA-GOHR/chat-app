@@ -6,8 +6,8 @@ dotenv.config({
 });
 
 const mongoose = require("mongoose");
-const app = require("./app");
 
+const { server } = require("./utils/socket.io");
 const DB = process.env.DATA_BASE_URL.replace(
   "<db_password>",
   process.env.DB_PASSWORD,
@@ -17,7 +17,7 @@ mongoose
   .connect(DB)
   .then(() => {
     const port = process.env.PORT || 3000;
-    app.listen(port, () => {
+    server.listen(port, () => {
       console.log(`server is running on port ${port}`);
     });
   })

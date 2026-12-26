@@ -6,10 +6,12 @@ const messageSchema = new mongoose.Schema(
       type: String,
     },
     image: {
-      type: String,
+      type: [String],
+      default: [],
     },
     video: {
-      type: String,
+      type: [String],
+      default: [],
     },
     senderId: {
       type: mongoose.Schema.Types.ObjectId,
