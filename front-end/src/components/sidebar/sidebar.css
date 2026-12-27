@@ -1,0 +1,46 @@
+.sidebar {
+  display: flex;
+  background-color: oklch(20.8% 0.042 265.755);
+}
+
+.sideHeader {
+  padding: 20px;
+  width: 100px;
+  color: oklch(87.2% 0.01 258.338);
+  border-right: 2px solid #fdfdfd;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+}
+
+.user-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 20px;
+}
+.side-users {
+  border-right: 2px solid #fdfdfd;
+}
+.header-title {
+  border-bottom: 2px solid #fdfdfd;
+}
+
+.input-container input {
+  border: 1px solid #fdfdfd;
+  padding: 20px;
+  width: 100%;
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: #fdfdfd;
+  position: relative;
+}
+.input-container .search-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  color: #fdfdfd;
+}
