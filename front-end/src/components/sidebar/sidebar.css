@@ -6,6 +6,7 @@
 .sideHeader {
   padding: 20px;
   width: 100px;
+  height: 100vh;
   color: oklch(87.2% 0.01 258.338);
   border-right: 2px solid #fdfdfd;
 }
@@ -28,19 +29,23 @@
   border-bottom: 2px solid #fdfdfd;
 }
 
+.input-container {
+  width: 100%;
+  padding: 20px;
+  position: relative;
+}
+
 .input-container input {
   border: 1px solid #fdfdfd;
-  padding: 20px;
   width: 100%;
   border-radius: 8px;
-  padding: 10px 20px;
+  padding: 10px 20px 10px 30px;
   color: #fdfdfd;
-  position: relative;
 }
 .input-container .search-icon {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  left: 0;
+  left: 25px;
   color: #fdfdfd;
 }
