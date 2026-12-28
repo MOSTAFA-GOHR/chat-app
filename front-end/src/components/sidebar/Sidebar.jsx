@@ -1,4 +1,4 @@
-import SideHeader from "./sideHeader";
+import SideHeader from "./SideHeader";
 import SideUsers from "./SideUsers";
 import "./sidebar.css";
 
