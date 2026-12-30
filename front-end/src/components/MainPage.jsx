@@ -1,8 +1,10 @@
 import Sidebar from "./sidebar/Sidebar";
 import ChatPage from "./chat/ChatPage";
 import useCurrentUser from "../hooks/useCurrentUser";
+import { useState } from "react";
 function MainPage() {
   const { user, error, loading } = useCurrentUser();
+  const [selectedUser, setSelectedUser] = useState(null);
 
   if (loading || error)
     return (
@@ -16,8 +18,12 @@ function MainPage() {
 
   return (
     <main className="flex w-full h-screen overflow-hidden">
-      <Sidebar user={user} />
-      <ChatPage />
+      <Sidebar
+        user={user}
+        onSelectUser={setSelectedUser}
+        selectedUser={selectedUser}
+      />
+      <ChatPage user={selectedUser} />
     </main>
   );
 }

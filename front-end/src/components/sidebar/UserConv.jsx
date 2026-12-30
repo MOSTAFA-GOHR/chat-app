@@ -1,19 +1,27 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircle } from "@fortawesome/free-solid-svg-icons";
 
-function UserConv() {
+function UserConv({ conversation, onClick }) {
+  const { user } = conversation;
   return (
-    <div className="mt-3 flex justify-between items-center gap-2 p-3 rounded-lg hover:bg-slate-700 cursor-pointer transition-colors">
+    <div
+      onClick={onClick}
+      className="mt-3 flex justify-between items-center gap-2 p-3 rounded-lg hover:bg-slate-700 cursor-pointer transition-colors"
+    >
       <div className="flex items-center min-w-0">
         <div className="relative shrink-0">
-          <img src="/default.jpg" alt="user" className="user-img " />
+          <img
+            src={user?.photo || "/default.jpg"}
+            alt={user?.name || "user photo"}
+            className="user-img "
+          />
           <FontAwesomeIcon
             icon={faCircle}
             className="absolute bottom-1/4 left-0 text-xs text-green-500"
           />
         </div>
         <div className="min-w-0 truncate">
-          <h3 className="text-white">Ahmad Ali</h3>
+          <h3 className="text-white">{user?.name}</h3>
           <p className="text-gray-400 text-xs">hello, my friend 😁</p>
         </div>
       </div>

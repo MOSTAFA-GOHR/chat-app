@@ -7,7 +7,7 @@ import {
 import OnlineUser from "./OnlineUser";
 import UserConv from "./UserConv";
 
-function SideUsers({ user }) {
+function SideUsers({ user, conversations, loading, error, onSelectUser }) {
   return (
     <div className="side-users flex-1 min-w-0 w-full h-screen flex flex-col overflow-hidden">
       <h1 className="text-white text-3xl mb-5 p-5 header-title">
@@ -15,10 +15,14 @@ function SideUsers({ user }) {
       </h1>
       <div className="my-info flex justify-between items-center w-full p-5 gap-4">
         <div className="details flex">
-          <img src="/default.jpg" alt="user" className="user-img " />
+          <img
+            src={user?.photo || "/default.jpg"}
+            alt={user?.name || "User"}
+            className="user-img "
+          />
 
           <div className="relative  ">
-            <p className="text-white">{user.name}</p>
+            <p className="text-white">{user?.name}</p>
             <div className="relative flex justify-center items-center">
               <span className="text-green-500">Online</span>
               <FontAwesomeIcon
@@ -63,11 +67,21 @@ function SideUsers({ user }) {
         </div>
 
         <div className="flex flex-col flex-1 mt-5 min-h-0 overflow-y-auto">
-          <UserConv />
-          <UserConv />
-          <UserConv />
-          <UserConv />
-          <UserConv />
+          {loading ? (
+            <p className="text-gray-400">Loading conversations...</p>
+          ) : error ? (
+            <p className="text-red-400">{error}</p>
+          ) : conversations.length === 0 ? (
+            <p className="text-gray-400">No conversations yet.</p>
+          ) : (
+            conversations.map((el) => (
+              <UserConv
+                key={el._id}
+                conversation={el}
+                onClick={() => onSelectUser(el.user)}
+              />
+            ))
+          )}
         </div>
       </div>
     </div>

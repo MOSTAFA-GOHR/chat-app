@@ -1,31 +1,28 @@
 import Message from "./Message";
 
-function Messages() {
-  const messages = [
-    {
-      id: 1,
-      text: "Hello, my friend. How are you today?",
-      time: "01:30 PM",
-      isOwn: true,
-    },
-    {
-      id: 2,
-      text: "I'm fine, thank you!",
-      time: "01:31 PM",
-      isOwn: false,
-    },
-    {
-      id: 3,
-      text: "What are you doing?",
-      time: "01:32 PM",
-      isOwn: true,
-    },
-  ];
+function Messages({ messages, error, loading, user }) {
+  if (loading || error)
+    return (
+      <div
+        className="w-full h-screen text-4xl flex justify-center items-center text-white"
+        style={{ backgroundColor: "oklch(20.8% 0.042 265.755)" }}
+      >
+        {error ? error : " Loading..."}
+      </div>
+    );
   return (
     <div className="p-5 mt-5 flex flex-col gap-4 flex-1 min-h-0 overflow-y-auto">
-      {messages.map((el) => {
-        return <Message key={el.id} {...el} />;
-      })}
+      {messages.length === 0 ? (
+        <p className="text-gray-400 text-center mt-5">
+          No messages yet. Start the conversation!
+        </p>
+      ) : (
+        messages.map((el) => {
+          const isOwn = el.senderId.toString() === user._id.toString();
+
+          return <Message key={el._id} {...el} isOwn={isOwn} />;
+        })
+      )}
     </div>
   );
 }

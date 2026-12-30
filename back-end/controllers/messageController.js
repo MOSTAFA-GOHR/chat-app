@@ -87,7 +87,7 @@ exports.getConversations = async (req, res, next) => {
   try {
     const loggedUser = req.user._id;
 
-    const converstation = await Message.aggregate([
+    const conversations = await Message.aggregate([
       {
         $match: { $or: [{ senderId: loggedUser }, { receiverId: loggedUser }] },
       },
@@ -122,7 +122,7 @@ exports.getConversations = async (req, res, next) => {
     res.status(200).json({
       status: "success",
       data: {
-        converstation,
+        conversations,
       },
     });
   } catch (err) {
