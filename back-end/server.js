@@ -8,6 +8,9 @@ dotenv.config({
 const mongoose = require("mongoose");
 
 const { server } = require("./utils/socket.io");
+
+require("./app");
+
 const DB = process.env.DATA_BASE_URL.replace(
   "<db_password>",
   process.env.DB_PASSWORD,

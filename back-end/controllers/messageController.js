@@ -2,7 +2,7 @@ const Message = require("../modules/messageModel");
 const User = require("../modules/userModel");
 const mongoose = require("mongoose");
 const { uploadChatMedia, hasImagekitConfig } = require("../utils/imagekit");
-const { getReceiverSocketId, io } = require("./utils/socket.io");
+const { getReceiverSocketId, io } = require("../utils/socket.io");
 
 exports.createMessage = async (req, res, next) => {
   try {
