@@ -16,7 +16,7 @@ exports.protect = async (req, res, next) => {
 
     if (!user) {
       return res.status(404).json({
-        status: "fali",
+        status: "fail",
         message: "The user does no longer exist",
       });
     }
@@ -24,10 +24,8 @@ exports.protect = async (req, res, next) => {
     req.user = user;
     next();
   } catch (err) {
-    res.status(500).json({
-      status: "fail",
-      message: "Somthing is wrong!",
-    });
+    console.error("the protect ===>", err);
+    next(err);
   }
 };
 

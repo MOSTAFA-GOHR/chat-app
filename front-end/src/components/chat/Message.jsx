@@ -2,7 +2,7 @@ function Message({ text, time, isOwn }) {
   return (
     <div className={`flex w-full ${isOwn ? "justify-end" : "justify-start"} `}>
       <div
-        className={`w-full max-w-[50%] rounded-2xl p-4 ${
+        className={`w-full max-w-[75%] rounded-2xl p-4 ${
           isOwn ? "bg-emerald-700" : "bg-slate-700"
         }`}
       >

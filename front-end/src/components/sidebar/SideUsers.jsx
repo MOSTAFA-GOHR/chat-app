@@ -7,9 +7,9 @@ import {
 import OnlineUser from "./OnlineUser";
 import UserConv from "./UserConv";
 
-function SideUsers() {
+function SideUsers({ user }) {
   return (
-    <div className="side-users w-full h-screen flex flex-col overflow-hidden">
+    <div className="side-users flex-1 min-w-0 w-full h-screen flex flex-col overflow-hidden">
       <h1 className="text-white text-3xl mb-5 p-5 header-title">
         <span className="text-green-500 ">I</span>Message
       </h1>
@@ -18,7 +18,7 @@ function SideUsers() {
           <img src="/default.jpg" alt="user" className="user-img " />
 
           <div className="relative  ">
-            <p className="text-white">Mostafa Gohr</p>
+            <p className="text-white">{user.name}</p>
             <div className="relative flex justify-center items-center">
               <span className="text-green-500">Online</span>
               <FontAwesomeIcon

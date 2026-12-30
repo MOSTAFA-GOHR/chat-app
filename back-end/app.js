@@ -11,18 +11,20 @@ const usersRouter = require("./routes/usersRoutes");
 const messagesRouter = require("./routes/messagesRoutes");
 
 //Middleware
+app.use(
+  cors({
+    origin: ["http://localhost:5173", process.env.VITE_API_URL],
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 //using webHook from clerk and make the information in raw formate by express.raw==application/json
 app.use("/api/webhooks/clerk", clerkWebhooks);
 //parse the body
 app.use(express.json());
+//request details
 app.use(morgan());
-// corse middelware
-app.use(
-  cors({
-    origin: ["http://localhost:5173", process.env.VITE_API_URL],
-    credentials: true, //allows user send cookies and header auth
-  }),
-);
+
 //Clerk middelware auth
 app.use(clerk.clerkMiddleware());
 //Static folder

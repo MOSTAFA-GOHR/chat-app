@@ -1,34 +1,23 @@
-// import {
-//   Show,
-//   SignInButton,
-//   SignUpButton,
-//   UserButton,
-//   useAuth,
-// } from "@clerk/react";
-import ChatPage from "./components/chat/ChatPage";
-import Sidebar from "./components/sidebar/Sidebar";
+import LandingPage from "./components/landingPage/LandingPage";
+import { useAuth } from "@clerk/react";
+import MainPage from "./components/MainPage";
 
 function App() {
-  // const { isLoaded } = useAuth();
+  const { isLoaded, isSignedIn } = useAuth();
 
-  // if (!isLoaded) return <p>Loading...</p>;
+  if (!isLoaded)
+    return (
+      <div
+        className="w-full h-screen text-4xl flex justify-center items-center text-white"
+        style={{ backgroundColor: "oklch(20.8% 0.042 265.755)" }}
+      >
+        Loading...
+      </div>
+    );
 
   return (
-    <div
-      className="flex"
-      style={{ backgroundColor: "oklch(20.8% 0.042 265.755)" }}
-    >
-      <Sidebar />
-      <ChatPage />
-      {/* <header>
-        <Show when="signed-out">
-          <SignInButton mode="modal" />
-          <SignUpButton mode="modal" />
-        </Show>
-        <Show when="signed-in">
-          <UserButton />
-        </Show>
-      </header> */}
+    <div style={{ backgroundColor: "oklch(20.8% 0.042 265.755)" }}>
+      {isSignedIn ? <MainPage /> : <LandingPage />}
     </div>
   );
 }
